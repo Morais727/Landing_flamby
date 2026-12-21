@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Métricas do site — Flamby English Academy</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+  <link rel="stylesheet" href="/adm/metricas/painel.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="/adm/metricas/config.js" defer></script>
+  <script src="/adm/metricas/painel.js" defer></script>
+</head>
+<body>
+  <section class="centro" id="view-config" hidden>
+    <div class="cartao">
+      <h1>Painel não configurado</h1>
+      <p>Preencha <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code> em <code>adm/metricas/config.js</code> e rode <code>supabase/setup.sql</code> no Supabase.</p>
+    </div>
+  </section>
+
+  <section class="centro" id="view-login" hidden>
+    <form class="cartao" id="login-form">
+      <h1>Métricas do site</h1>
+      <label>E-mail <input type="email" name="email" autocomplete="username" required></label>
+      <label>Senha <input type="password" name="senha" autocomplete="current-password" required></label>
+      <p class="erro" id="login-error" role="alert" hidden></p>
+      <button class="botao botao-cheio" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <div id="view-app" hidden>
+    <header class="topo">
+      <div class="largura topo-linha">
+        <a href="/" target="_blank" rel="noopener" title="Abrir o site"><img src="/imagens/webp/logo_novo.webp" alt="Flamby" width="512" height="207"></a>
+        <span class="topo-email" id="user-email"></span>
+        <span id="sessao" title="Por segurança, o login dura no máximo 20 minutos">Sessão: <span id="sessao-tempo">20:00</span></span>
+        <button class="botao" id="logout" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main class="largura">
+      <div class="barra-titulo">
+        <h1>Métricas do site</h1>
+        <div class="periodos" role="group" aria-label="Período">
+          <button type="button" data-dias="1" aria-pressed="false">Hoje</button>
+          <button type="button" data-dias="7" aria-pressed="false">7 dias</button>
+          <button type="button" data-dias="30" aria-pressed="true">30 dias</button>
+          <button type="button" data-dias="90" aria-pressed="false">90 dias</button>
+        </div>
+        <button class="botao" id="atualizar" type="button">Atualizar</button>
+      </div>
+
+      <p id="status" aria-live="polite"></p>
+
+      <div id="conteudo" hidden>
+        <div class="mt-agora" id="agora"></div>
+        <div class="mt-kpis" id="kpis"></div>
+
+        <section class="mt-card">
+          <h2 id="grafico-titulo">Visitantes por dia</h2>
+          <small class="mt-dica" id="grafico-legenda"></small>
+          <div class="mt-colunas" id="grafico"></div>
+        </section>
+
+        <div class="mt-grade">
+          <section class="mt-card">
+            <h2>Do acesso ao contato</h2>
+            <small class="mt-dica">Visitas que chegaram a cada etapa.</small>
+            <div class="mt-barras" id="funil"></div>
+          </section>
+
+          <section class="mt-card">
+            <h2>De onde vêm</h2>
+            <small class="mt-dica">“Direto” é quem digitou o endereço ou abriu um link sem origem (como no WhatsApp). Para saber exatamente, divulgue links com <code>?utm_source=whatsapp&amp;utm_campaign=nome</code>.</small>
+            <div class="mt-barras" id="origens"></div>
+          </section>
+
+          <section class="mt-card">
+            <h2>Botões que levam ao WhatsApp</h2>
+            <div class="mt-barras" id="botoes"></div>
+          </section>
+
+          <section class="mt-card">
+            <h2>Aulas mais procuradas</h2>
+            <small class="mt-dica">Cliques nas opções da seção Aulas. “Básico ao Avançado” já aparece aberta, então recebe menos cliques.</small>
+            <div class="mt-barras" id="aulas"></div>
+          </section>
+
+          <section class="mt-card">
+            <h2>Dúvidas mais abertas</h2>
+            <div class="mt-barras" id="duvidas"></div>
+          </section>
+
+          <section class="mt-card">
+            <h2>Todos os cliques</h2>
+            <div class="mt-barras" id="cliques"></div>
+          </section>
+
+          <section class="mt-card">
+            <h2>Cidades</h2>
+            <div class="mt-barras" id="cidades"></div>
+          </section>
+
+          <section class="mt-card" id="card-horas">
+            <h2>Horários de pico</h2>
+            <small class="mt-dica">Acessos por hora do dia (horário de Brasília).</small>
+            <div class="mt-colunas mt-colunas-baixas" id="horas"></div>
+          </section>
+
+          <section class="mt-card">
+            <h2>Aparelhos</h2>
+            <div class="mt-barras" id="dispositivos"></div>
+            <h3>Sistemas</h3>
+            <div class="mt-barras" id="sistemas"></div>
+            <h3>Navegadores</h3>
+            <div class="mt-barras" id="navegadores"></div>
+          </section>
+
+          <section class="mt-card" id="card-campanhas" hidden>
+            <h2>Campanhas (UTM)</h2>
+            <div class="mt-barras" id="campanhas"></div>
+          </section>
+        </div>
+
+        <section class="mt-card">
+          <label class="caixa"><input type="checkbox" id="nao-contar"> Não contar as minhas visitas neste navegador</label>
+          <small class="mt-dica">Marque nos celulares e computadores da equipe. As métricas são anônimas: não guardam IP, nome nem e-mail de ninguém.</small>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="mt-tooltip" id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

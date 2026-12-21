@@ -1,0 +1,89 @@
+:root {
+  --navy: #1d4ed8; --navy-dark: #0a1a3a; --ink: #0f172a; --muted: #475569; --sky: #e8eefc; --line: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 23, 42, .08); --font-head: Arial, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: #f8fafc; color: var(--ink); font: 16px/1.5 Arial, sans-serif; }
+code { background: var(--sky); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+
+.largura { width: min(1180px, 92%); margin: 0 auto; }
+main { padding: 24px 0 48px; }
+.centro { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, #020617, #0a1a3a); }
+.cartao { width: min(400px, 100%); background: #fff; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.cartao h1 { font-size: 1.5rem; }
+.cartao label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: .92rem; }
+.cartao input { padding: 11px 12px; border: 1px solid #94a3b8; border-radius: 10px; font-weight: 400; font-size: 1rem; }
+.erro { color: #a12a2a; font-size: .92rem; }
+
+.botao { min-height: 40px; padding: 8px 16px; border: 1px solid #94a3b8; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+.botao:hover { background: var(--sky); }
+.botao-cheio, .botao-cheio:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.botao:disabled { opacity: .6; cursor: wait; }
+
+.topo { background: linear-gradient(135deg, #020617, #0a1a3a); color: #fff; padding: 10px 0; font-size: .9rem; }
+.topo-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.topo img { display: block; height: 56px; width: auto; }
+.topo-email { margin-left: auto; overflow-wrap: anywhere; }
+#sessao-tempo { font-variant-numeric: tabular-nums; }
+
+.barra-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 12px; }
+.barra-titulo h1 { font-size: 1.6rem; margin-right: auto; }
+.periodos { display: flex; gap: 4px; background: var(--sky); border-radius: 12px; padding: 4px; }
+.periodos button { min-height: 36px; padding: 6px 12px; border: 0; border-radius: 9px; background: none; color: var(--ink); font-weight: 700; cursor: pointer; }
+.periodos button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+#status { color: var(--muted); }
+#status:not(:empty) { margin-bottom: 12px; }
+#conteudo > .mt-card:last-child { margin-top: 16px; }
+.caixa { display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; }
+.caixa input { width: 20px; height: 20px; }
+
+.mt-agora { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 12px 16px; margin-bottom: 16px; color: var(--ink); }
+.mt-agora strong { font: 800 1.3rem var(--font-head); }
+.mt-agora small { color: var(--muted); }
+.mt-ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.mt-ponto-ativo { background: #2e8b57; box-shadow: 0 0 0 4px #dff3e6; }
+
+.mt-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.mt-kpi { background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.mt-kpi > span:first-child { font-size: .85rem; color: var(--muted); font-weight: 700; }
+.mt-kpi strong { font: 800 1.7rem/1.2 var(--font-head); color: var(--ink); font-variant-numeric: tabular-nums; }
+.mt-var { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.mt-var small { font-weight: 600; }
+.mt-var-bom { color: #1f6b40; }
+.mt-var-ruim { color: #a33a4a; }
+
+.mt-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; margin-top: 16px; }
+.mt-card { background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mt-card h2 { font-size: 1.3rem; }
+.mt-card h3 { font-size: 1rem; margin-top: 6px; }
+.mt-dica { color: var(--muted); font-size: .82rem; }
+.mt-vazio { color: var(--muted); font-size: .9rem; }
+
+/* Barras horizontais */
+.mt-barras { display: flex; flex-direction: column; gap: 8px; }
+.mt-barra { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: .9rem; border-radius: 8px; outline-offset: 3px; }
+.mt-barra-nome { color: var(--ink); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mt-barra-valor { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+.mt-barra-valor small { color: var(--muted); font-weight: 700; }
+.mt-barra-trilho { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: var(--sky); overflow: hidden; }
+.mt-barra-trilho span { display: block; height: 100%; background: var(--navy); border-radius: 999px; }
+.mt-barra:hover .mt-barra-trilho span, .mt-barra:focus .mt-barra-trilho span { background: var(--navy-dark); }
+
+/* Colunas (gráfico por dia / por hora) */
+.mt-colunas { display: grid; grid-template-columns: auto 1fr; gap: 8px; height: 240px; }
+.mt-colunas-baixas { height: 150px; }
+.mt-eixo { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding-bottom: 22px; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mt-plot {
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; align-items: end; min-width: 0;
+  background: linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat,
+              linear-gradient(var(--line), var(--line)) 0 calc(50% - 11px) / 100% 1px no-repeat;
+}
+.mt-col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: default; outline-offset: 2px; border-radius: 4px; min-width: 0; }
+.mt-col:hover, .mt-col:focus { background: var(--sky); }
+.mt-col-barra { width: min(100%, 28px); background: var(--navy); border-radius: 4px 4px 0 0; border-bottom: 1px solid var(--navy); }
+.mt-col-rotulo { height: 22px; padding-top: 4px; font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: visible; border-top: 1px solid var(--line); width: 100%; text-align: center; }
+
+.mt-tooltip { position: absolute; z-index: 1000; background: var(--ink); color: #fff; font-size: .82rem; font-weight: 700; padding: 6px 10px; border-radius: 8px; pointer-events: none; max-width: 280px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
