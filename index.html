@@ -10,16 +10,16 @@
     <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon/favicon-192x192.png">
     <link rel="apple-touch-icon" sizes="192x192" href="favicon/favicon-192x192.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <div class="container header-content">
         
         <a href="index.html" class="logo-area">
-            <img src="imagens/webp/logo_novo.webp" alt="Logo Flamby" class="logo">
+            <img src="imagens/webp/logo_novo.webp" alt="Logo Flamby" class="logo" width="512" height="207">
         </a>
 
         <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
@@ -30,6 +30,7 @@
             <a href="#sobre">Sobre</a>
             <a href="#aulas">Aulas</a>
             <a href="#avaliacoes">Depoimentos</a>
+            <a href="#faq">Dúvidas</a>
             <a href="#contato">Contato</a>
         </nav>
 
@@ -135,8 +136,16 @@
                     <div class="sobre-texto-col sobre-texto-col-imagem">
                         <div class="sobre-professora">
                             <div class="professoras-carousel">
-                                <img src="imagens/webp/prof_tahis.webp" alt="Professora Thaís Izabel" class="carousel-image active" loading="lazy">
-                                <img src="imagens/webp/prof_ana.webp" alt="Professora Ana" class="carousel-image" loading="lazy">
+                                <img src="imagens/webp/prof_tahis.webp"
+                                     srcset="imagens/webp/prof_tahis.webp 400w, imagens/webp/prof_tahis-754.webp 754w"
+                                     sizes="(max-width: 768px) 260px, 400px"
+                                     width="400" height="400" decoding="async"
+                                     alt="Professora Thaís Izabel" class="carousel-image active">
+                                <img src="imagens/webp/prof_ana.webp"
+                                     srcset="imagens/webp/prof_ana.webp 400w, imagens/webp/prof_ana-754.webp 754w"
+                                     sizes="(max-width: 768px) 260px, 400px"
+                                     width="400" height="400" decoding="async"
+                                     alt="Professora Ana" class="carousel-image" aria-hidden="true">
                             </div>
                         </div>
                     </div>
@@ -146,6 +155,33 @@
 
     </div>
 </section>
+<section class="formas" id="formas">
+    <div class="container">
+        <span class="secao-tag">Formas de estudar</span>
+        <h2>Escolha a forma de estudar que combina com você</h2>
+
+        <div class="formas-grid">
+            <article class="forma-card forma-particular">
+                <span class="forma-icone"><i class="bi bi-person" aria-hidden="true"></i></span>
+                <h3>Particular</h3>
+                <p>Atenção exclusiva, com aulas totalmente no seu ritmo e focadas nos seus objetivos.</p>
+            </article>
+
+            <article class="forma-card forma-duplas">
+                <span class="forma-icone"><i class="bi bi-people" aria-hidden="true"></i></span>
+                <h3>Duplas</h3>
+                <p>Estude com um amigo, colega ou parceiro e pratiquem a conversação juntos.</p>
+            </article>
+
+            <article class="forma-card forma-grupos">
+                <span class="forma-icone"><i class="bi bi-person-video3" aria-hidden="true"></i></span>
+                <h3>Pequenos grupos</h3>
+                <p>Mais oportunidades de conversa, troca de experiências e motivação em turma.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
 <section class="aulas" id="aulas">
     <div class="container">
 
@@ -161,9 +197,9 @@
                     data-description="Aulas estruturadas para evolução completa, do iniciante ao avançado."
                     data-image="imagens/webp/image1.webp"
                     data-alt="Aluno estudando inglês online"
-                    data-items="📖|Conteúdo passo a passo|📝|Exercícios práticos|📊|Acompanhamento da evolução|🏅|Certificado de conclusão">
+                    data-items="bi-journal-text|Conteúdo passo a passo|bi-pencil-square|Exercícios práticos|bi-graph-up-arrow|Acompanhamento da evolução|bi-award|Certificado de conclusão">
 
-                    <span class="menu-icon">📘</span>
+                    <span class="menu-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
                     <span>Básico ao Avançado</span>
 
                 </button>
@@ -175,9 +211,9 @@
                     data-description="Aulas focadas em comunicação real para alunos do básico ao avançado, desenvolvendo confiança, fluência e naturalidade."
                     data-image="imagens/webp/image2.webp"
                     data-alt="Aluno praticando conversação em inglês"
-                    data-items="💬|Temas do cotidiano|👥|Debates guiados|📖|Ampliação de vocabulário|🎙️|Mais confiança para falar">
+                    data-items="bi-chat-quote|Temas do cotidiano|bi-people|Debates guiados|bi-book|Ampliação de vocabulário|bi-mic|Mais confiança para falar">
 
-                    <span class="menu-icon">💬</span>
+                    <span class="menu-icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></span>
                     <span>Conversação</span>
 
                 </button>
@@ -189,9 +225,9 @@
                     data-description="Preparação completa para entrevistas em inglês com mais segurança e naturalidade."
                     data-image="imagens/webp/image4.webp"
                     data-alt="Aluna se preparando para entrevista de emprego"
-                    data-items="👥|Simulação de entrevistas|🎯|Respostas estratégicas|💼|Vocabulário profissional|🛡️|Postura e confiança">
+                    data-items="bi-person-video3|Simulação de entrevistas|bi-bullseye|Respostas estratégicas|bi-briefcase|Vocabulário profissional|bi-shield-check|Postura e confiança">
 
-                    <span class="menu-icon">💼</span>
+                    <span class="menu-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
                     <span>Entrevistas de Emprego</span>
 
                 </button>
@@ -203,9 +239,9 @@
                     data-description="Foco em comunicação profissional, reuniões, e-mails e ambiente corporativo."
                     data-image="imagens/webp/image5.webp"
                     data-alt="Profissional estudando inglês para negócios"
-                    data-items="👥|Reuniões em inglês|✉️|E-mails profissionais|📈|Apresentações|🏢|Vocabulário corporativo">
+                    data-items="bi-people|Reuniões em inglês|bi-envelope|E-mails profissionais|bi-easel|Apresentações|bi-building|Vocabulário corporativo">
 
-                    <span class="menu-icon">📊</span>
+                    <span class="menu-icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
                     <span>Negócios</span>
 
                 </button>
@@ -217,9 +253,9 @@
                     data-description="Aprenda a se comunicar com confiança em aeroportos, hotéis e situações reais de viagem."
                     data-image="imagens/webp/image6.webp"
                     data-alt="Aluno estudando inglês para viagens"
-                    data-items="✈️|Aeroportos e imigração|🏨|Hotéis e reservas|🍽️|Restaurantes|🧳|Situações reais de viagem">
+                    data-items="bi-airplane|Aeroportos e imigração|bi-house-door|Hotéis e reservas|bi-cup-hot|Restaurantes|bi-suitcase|Situações reais de viagem">
 
-                    <span class="menu-icon">✈️</span>
+                    <span class="menu-icon"><i class="bi bi-airplane" aria-hidden="true"></i></span>
                     <span>Viagens</span>
 
                 </button>
@@ -248,22 +284,22 @@
                     <div class="aulas-mini-grid" id="aulasLista">
 
                         <div class="aulas-mini-card">
-                            <span>📖</span>
+                            <span><i class="bi bi-journal-text" aria-hidden="true"></i></span>
                             <p>Conteúdo passo a passo</p>
                         </div>
 
                         <div class="aulas-mini-card">
-                            <span>📝</span>
+                            <span><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
                             <p>Exercícios práticos</p>
                         </div>
 
                         <div class="aulas-mini-card">
-                            <span>📊</span>
+                            <span><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
                             <p>Acompanhamento da evolução</p>
                         </div>
 
                         <div class="aulas-mini-card">
-                            <span>🏅</span>
+                            <span><i class="bi bi-award" aria-hidden="true"></i></span>
                             <p>Certificado de conclusão</p>
                         </div>
 
@@ -285,7 +321,8 @@
                         id="aulasImagem"
                         src="imagens/webp/image1.webp"
                         alt="Aluno estudando inglês online"
-                        loading="lazy"
+                        width="1200" height="598"
+                        loading="lazy" decoding="async"
                     >
 
                 </div>
@@ -294,6 +331,39 @@
 
         </div>
 
+    </div>
+</section>
+
+<section class="speak" aria-label="Fale inglês de verdade">
+    <div class="container speak-grid">
+        <div class="speak-texto">
+            <span class="speak-tag"><span class="ponto-online"></span>Inglês 100% online · Horários flexíveis</span>
+            <h2 class="speak-titulo"><span>Speak</span><span class="speak-up">up.</span></h2>
+            <p>Aulas de inglês <strong>personalizadas</strong> para você finalmente falar — no trabalho, em viagens ou no dia a dia.</p>
+            <div class="speak-botoes">
+                <a href="https://wa.me/5519993802901?text=Ol%C3%A1!%20Queria%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20ingl%C3%AAs%20da%20Flamby%20English%20Academy." target="_blank" rel="noopener noreferrer" class="speak-btn">Marque sua aula <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+                <a href="https://wa.me/5519993802901?text=Ol%C3%A1!%20Queria%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20ingl%C3%AAs%20da%20Flamby%20English%20Academy." target="_blank" rel="noopener noreferrer" class="speak-btn-sec"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="chat" aria-hidden="true">
+            <div class="chat-topo">
+                <img src="imagens/webp/prof_ana.webp" width="40" height="40" alt="" loading="lazy" decoding="async">
+                <div>
+                    <strong>Flamby Teacher</strong>
+                    <span>online agora</span>
+                </div>
+                <i class="bi bi-camera-video"></i>
+            </div>
+            <div class="chat-msgs">
+                <p class="msg prof">Hi! What would you like to practice today? 😊</p>
+                <p class="msg aluno">I have a job interview next week...</p>
+                <p class="msg prof">Great! Let's simulate it. Tell me about yourself.</p>
+                <p class="msg aluno">I'm a designer and I love solving problems.</p>
+                <p class="msg prof">Perfect answer! 👏 Now let's polish it.</p>
+                <p class="msg prof digitando"><span></span><span></span><span></span></p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -322,297 +392,125 @@
 <section class="avaliacoes-google" id="avaliacoes">
     <div class="container">
         <div class="avaliacoes-topo">
-            <!-- <span class="avaliacoes-tag">Avaliações</span> -->
-            <!-- <h2>O que nossos alunos dizem</h2>
-            <p>
-                Confira alguns depoimentos reais de alunos da Flamby English Academy.
-            </p> -->
-
             <h2>O que dizem nossos alunos:</h2>
-        </div>
-
-        <div class="avaliacoes-resumo">
-            <div class="avaliacoes-resumo-esquerda">
-                <div class="nota-geral">5,0</div>
-                <div class="estrelas-geral">★★★★★</div>
-                <div class="total-avaliacoes">(13 avaliações)</div>
-            </div>
-
-            <a href="https://www.google.com/search?sxsrf=ANbL-n6bVEVmFcg-9yNekTUyjIZESmKMcA%3A1776912139342&q=Flamby%20English%20Academy&stick=H4sIAAAAAAAAAONgU1IxqDA1NDE0SzGztEw0Tk5JSrEyqDAysLA0SjJLMTUwNTBJNDdexCrmlpOYm1Sp4JqXnpNZnKHgmJyYkppbCQAaHPuiQQAAAA&mat=CdsaoilOdBaN" target="_blank" rel="noopener noreferrer" class="btn-avaliacoes-google">
-                Ver avaliações no Google
+            <a href="https://www.google.com/search?sxsrf=ANbL-n6bVEVmFcg-9yNekTUyjIZESmKMcA%3A1776912139342&q=Flamby%20English%20Academy&stick=H4sIAAAAAAAAAONgU1IxqDA1NDE0SzGztEw0Tk5JSrEyqDAysLA0SjJLMTUwNTBJNDdexCrmlpOYm1Sp4JqXnpNZnKHgmJyYkppbCQAaHPuiQQAAAA&mat=CdsaoilOdBaN" target="_blank" rel="noopener noreferrer" class="avaliacoes-selo">
+                <strong>5,0</strong> <span class="estrelas">★★★★★</span> avaliações no Google <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
             </a>
         </div>
 
-        <!-- <div class="tabs-avaliacoes">
-            <span class="tab-avaliacao ativo">Todas</span>
-            <span class="tab-avaliacao">Com comentários</span>
-            <span class="tab-avaliacao">5 estrelas</span>
-        </div> -->
-
-        <div class="lista-avaliacoes">
-            <div class="carousel-track" id="avaliacoesTrack">
-                <div class="carousel-slide">
-                    <article class="card-avaliacao destaque">
-                        <div class="avaliacao-header">
-                            <a href="https://www.google.com/maps/contrib/115307635380925156962/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="avaliacao-link" aria-label="Ver perfil de Thaina Marques no Google">
-                                <span class="avaliacao-avatar-box">
-                                    <img
-                                        src="imagens/webp/Thaina_Marques.webp"
-                                        alt="Foto de Thaina Marques"
-                                        class="avaliacao-foto" loading="lazy"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                    >
-                                    <span class="avaliacao-avatar avatar-fallback" style="display: none;">T</span>
-                                </span>
-                            </a>
-                            <div class="avaliacao-meta">
-                                <a href="https://www.google.com/maps/contrib/115307635380925156962/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="nome-link">
-                                    Thaina Marques <span class="google-icon">↗</span>
-                                </a>
-                                <span>Há algum tempo</span>
-                            </div>
-                        </div>
-                        <div class="avaliacao-estrelas-linha">
-                            <span class="estrelas">★★★★★</span>
-                            <span class="selo-recente">NOVO</span>
-                        </div>
-                        <p class="avaliacao-texto">
-                            A aula de inglês foi muito boa e bem conduzida. Ela explicou o conteúdo de forma clara e fácil de entender.
-                        </p>
-                    </article>
+        <div class="msgs-grid">
+            <article class="msg-aluno">
+                <span class="msg-avatar msg-avatar-letra">T</span>
+                <div class="msg-balao">
+                    <a href="https://www.google.com/maps/contrib/115307635380925156962/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="msg-nome">Thaina Marques</a>
+                    <span class="msg-estrelas" aria-label="5 estrelas">★★★★★</span>
+                    <p>A aula de inglês foi muito boa e bem conduzida. Ela explicou o conteúdo de forma clara e fácil de entender.</p>
                 </div>
-                <div class="carousel-slide">
-                    <article class="card-avaliacao destaque">
-                        <div class="avaliacao-header">
-                            <a href="https://www.google.com/maps/contrib/111191832672913877552/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="avaliacao-link" aria-label="Ver perfil de Murillo Rosa da Silva no Google">
-                                <span class="avaliacao-avatar-box">
-                                    <img
-                                        src="imagens/webp/Murillo_Rosa_da_Silva.webp"
-                                        alt="Foto de Murillo Rosa da Silva"
-                                        class="avaliacao-foto" loading="lazy"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                    >
-                                    <span class="avaliacao-avatar avatar-fallback" style="display: none;">M</span>
-                                </span>
-                            </a>
-                            <div class="avaliacao-meta">
-                                <a href="https://www.google.com/maps/contrib/111191832672913877552/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="nome-link">
-                                    Murillo Rosa da Silva <span class="google-icon">↗</span>
-                                </a>
-                                <span>Há algum tempo</span>
-                            </div>
-                        </div>
-                        <div class="avaliacao-estrelas-linha">
-                            <span class="estrelas">★★★★★</span>
-                            <span class="selo-recente">NOVO</span>
-                        </div>
-                        <p class="avaliacao-texto">
-                            Tenho adorado as aulas, professores incríveis, estou definitivamente feliz e satisfeito em evoluir a cada aula.
-                        </p>
-                    </article>
+            </article>
+            <article class="msg-aluno">
+                <img src="imagens/webp/Murillo_Rosa_da_Silva.webp" alt="" width="40" height="40" class="msg-avatar" decoding="async"
+                     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'msg-avatar msg-avatar-letra',textContent:'M'}))">
+                <div class="msg-balao">
+                    <a href="https://www.google.com/maps/contrib/111191832672913877552/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="msg-nome">Murillo Rosa da Silva</a>
+                    <span class="msg-estrelas" aria-label="5 estrelas">★★★★★</span>
+                    <p>Tenho adorado as aulas, professores incríveis, estou definitivamente feliz e satisfeito em evoluir a cada aula.</p>
                 </div>
-                <div class="carousel-slide">
-                    <article class="card-avaliacao destaque">
-                        <div class="avaliacao-header">
-                            <a href="https://www.google.com/maps/contrib/110320527303380490580/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="avaliacao-link" aria-label="Ver perfil de Pietra Branco no Google">
-                                <span class="avaliacao-avatar-box">
-                                    <img
-                                        src="imagens/webp/Pietra_Branco.webp"
-                                        alt="Foto de Pietra Branco"
-                                        class="avaliacao-foto" loading="lazy"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                    >
-                                    <span class="avaliacao-avatar avatar-fallback" style="display: none;">P</span>
-                                </span>
-                            </a>
-                            <div class="avaliacao-meta">
-                                <a href="https://www.google.com/maps/contrib/110320527303380490580/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="nome-link">
-                                    Pietra Branco <span class="google-icon">↗</span>
-                                </a>
-                                <span>Há algum tempo</span>
-                            </div>
-                        </div>
-                        <div class="avaliacao-estrelas-linha">
-                            <span class="estrelas">★★★★★</span>
-                            <span class="selo-recente">NOVO</span>
-                        </div>
-                        <p class="avaliacao-texto">
-                            Aulas incríveis, super interativas e personalizadas. Professores muito atenciosos e com uma didática ótima, recomendo muito!!
-                        </p>
-                    </article>
+            </article>
+            <article class="msg-aluno">
+                <img src="imagens/webp/Pietra_Branco.webp" alt="" width="40" height="40" class="msg-avatar" decoding="async"
+                     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'msg-avatar msg-avatar-letra',textContent:'P'}))">
+                <div class="msg-balao">
+                    <a href="https://www.google.com/maps/contrib/110320527303380490580/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="msg-nome">Pietra Branco</a>
+                    <span class="msg-estrelas" aria-label="5 estrelas">★★★★★</span>
+                    <p>Aulas incríveis, super interativas e personalizadas. Professores muito atenciosos e com uma didática ótima, recomendo muito!!</p>
                 </div>
-                <div class="carousel-slide">
-                    <article class="card-avaliacao">
-                        <div class="avaliacao-header">
-                            <a href="https://www.google.com/maps/contrib/117475372923152810379/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="avaliacao-link" aria-label="Ver perfil de Thamires Oliveira no Google">
-                                <span class="avaliacao-avatar-box">
-                                    <img
-                                        src="imagens/webp/Thamires_Oliveira.webp"
-                                        alt="Foto de Thamires Oliveira"
-                                        class="avaliacao-foto" loading="lazy"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                    >
-                                    <span class="avaliacao-avatar avatar-fallback" style="display: none;">T</span>
-                                </span>
-                            </a>
-                            <div class="avaliacao-meta">
-                                <a href="https://www.google.com/maps/contrib/117475372923152810379/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="nome-link">
-                                    Thamires Oliveira <span class="google-icon">↗</span>
-                                </a>
-                                <span>Há algum tempo</span>
-                            </div>
-                        </div>
-                        <div class="avaliacao-estrelas-linha">
-                            <span class="estrelas">★★★★★</span>
-                            <span class="selo-recente">NOVO</span>
-                        </div>
-                        <p class="avaliacao-texto">
-                            Aulas dinâmicas, leves e divertidas. Aqui, a gente se sente à vontade para praticar conversação sem aquele sentimento de pressão.
-                        </p>
-                    </article>
+            </article>
+            <article class="msg-aluno">
+                <img src="imagens/webp/Thamires_Oliveira.webp" alt="" width="40" height="40" class="msg-avatar" decoding="async"
+                     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'msg-avatar msg-avatar-letra',textContent:'T'}))">
+                <div class="msg-balao">
+                    <a href="https://www.google.com/maps/contrib/117475372923152810379/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="msg-nome">Thamires Oliveira</a>
+                    <span class="msg-estrelas" aria-label="5 estrelas">★★★★★</span>
+                    <p>Aulas dinâmicas, leves e divertidas. Aqui, a gente se sente à vontade para praticar conversação sem aquele sentimento de pressão.</p>
                 </div>
-                <div class="carousel-slide">
-                    <article class="card-avaliacao">
-                        <div class="avaliacao-header">
-                            <a href="https://www.google.com/maps/contrib/108853441651935164250/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="avaliacao-link" aria-label="Ver perfil de Isa mara Custodio no Google">
-                                <span class="avaliacao-avatar-box">
-                                    <img
-                                        src="imagens/webp/Isa_mara_Custodio.webp"
-                                        alt="Foto de Isa mara Custodio"
-                                        class="avaliacao-foto" loading="lazy"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                    >
-                                    <span class="avaliacao-avatar avatar-fallback" style="display: none;">I</span>
-                                </span>
-                            </a>
-                            <div class="avaliacao-meta">
-                                <a href="https://www.google.com/maps/contrib/108853441651935164250/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="nome-link">
-                                    Isa mara Custodio <span class="google-icon">↗</span>
-                                </a>
-                                <span>Há algum tempo</span>
-                            </div>
-                        </div>
-                        <div class="avaliacao-estrelas-linha">
-                            <span class="estrelas">★★★★★</span>
-                            <span class="selo-recente">NOVO</span>
-                        </div>
-                        <p class="avaliacao-texto">
-                            As aulas são excelentes, didáticas e interativas, recomendo muito para quem busca um aprendizado com qualidade.
-                        </p>
-                    </article>
+            </article>
+            <article class="msg-aluno">
+                <img src="imagens/webp/Isa_mara_Custodio.webp" alt="" width="40" height="40" class="msg-avatar" decoding="async"
+                     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'msg-avatar msg-avatar-letra',textContent:'I'}))">
+                <div class="msg-balao">
+                    <a href="https://www.google.com/maps/contrib/108853441651935164250/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="msg-nome">Isa mara Custodio</a>
+                    <span class="msg-estrelas" aria-label="5 estrelas">★★★★★</span>
+                    <p>As aulas são excelentes, didáticas e interativas, recomendo muito para quem busca um aprendizado com qualidade.</p>
                 </div>
-                <div class="carousel-slide">
-                    <article class="card-avaliacao">
-                        <div class="avaliacao-header">
-                            <a href="https://www.google.com/maps/contrib/108876612921463457823/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="avaliacao-link" aria-label="Ver perfil de Patrick Guimarães no Google">
-                                <span class="avaliacao-avatar-box">
-                                    <img
-                                        src="imagens/webp/Patrick_Guimaraes.webp"
-                                        alt="Foto de Patrick Guimarães"
-                                        class="avaliacao-foto" loading="lazy"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                    >
-                                    <span class="avaliacao-avatar avatar-fallback" style="display: none;">P</span>
-                                </span>
-                            </a>
-                            <div class="avaliacao-meta">
-                                <a href="https://www.google.com/maps/contrib/108876612921463457823/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="nome-link">
-                                    Patrick Guimarães <span class="google-icon">↗</span>
-                                </a>
-                                <span>Há algum tempo</span>
-                            </div>
-                        </div>
-                        <div class="avaliacao-estrelas-linha">
-                            <span class="estrelas">★★★★★</span>
-                            <span class="selo-recente">NOVO</span>
-                        </div>
-                        <p class="avaliacao-texto">
-                            Ensino de qualidade 👏
-                        </p>
-                    </article>
+            </article>
+            <article class="msg-aluno">
+                <img src="imagens/webp/Patrick_Guimaraes.webp" alt="" width="40" height="40" class="msg-avatar" decoding="async"
+                     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'msg-avatar msg-avatar-letra',textContent:'P'}))">
+                <div class="msg-balao">
+                    <a href="https://www.google.com/maps/contrib/108876612921463457823/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="msg-nome">Patrick Guimarães</a>
+                    <span class="msg-estrelas" aria-label="5 estrelas">★★★★★</span>
+                    <p>Ensino de qualidade 👏</p>
                 </div>
-                <div class="carousel-slide">
-                    <article class="card-avaliacao">
-                        <div class="avaliacao-header">
-                            <a href="https://www.google.com/maps/contrib/109867714852130397686/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="avaliacao-link" aria-label="Ver perfil de Ana Carla Rocha no Google">
-                                <span class="avaliacao-avatar-box">
-                                    <img
-                                        src="imagens/webp/Ana_Carla_Rocha.webp"
-                                        alt="Foto de Ana Carla Rocha"
-                                        class="avaliacao-foto" loading="lazy"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                    >
-                                    <span class="avaliacao-avatar avatar-fallback" style="display: none;">A</span>
-                                </span>
-                            </a>
-                            <div class="avaliacao-meta">
-                                <a href="https://www.google.com/maps/contrib/109867714852130397686/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="nome-link">
-                                    Ana Carla Rocha <span class="google-icon">↗</span>
-                                </a>
-                                <span>Há algum tempo</span>
-                            </div>
-                        </div>
-                        <div class="avaliacao-estrelas-linha">
-                            <span class="estrelas">★★★★★</span>
-                            <span class="selo-recente">NOVO</span>
-                        </div>
-                        <p class="avaliacao-texto">
-                            A Flamby oferece um ensino de inglês de alta qualidade, com professores dedicados, aulas dinâmicas e um ambiente acolhedor.
-                        </p>
-                    </article>
+            </article>
+            <article class="msg-aluno">
+                <img src="imagens/webp/Ana_Carla_Rocha.webp" alt="" width="40" height="40" class="msg-avatar" decoding="async"
+                     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'msg-avatar msg-avatar-letra',textContent:'A'}))">
+                <div class="msg-balao">
+                    <a href="https://www.google.com/maps/contrib/109867714852130397686/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="msg-nome">Ana Carla Rocha</a>
+                    <span class="msg-estrelas" aria-label="5 estrelas">★★★★★</span>
+                    <p>A Flamby oferece um ensino de inglês de alta qualidade, com professores dedicados, aulas dinâmicas e um ambiente acolhedor.</p>
                 </div>
-                <div class="carousel-slide">
-                    <article class="card-avaliacao">
-                        <div class="avaliacao-header">
-                            <a href="https://www.google.com/maps/contrib/111038879217316641499/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="avaliacao-link" aria-label="Ver perfil de Matheus no Google">
-                                <span class="avaliacao-avatar-box">
-                                    <img
-                                        src="imagens/webp/Matheus.webp"
-                                        alt="Foto de Matheus"
-                                        class="avaliacao-foto" loading="lazy"
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                    >
-                                    <span class="avaliacao-avatar avatar-fallback" style="display: none;">M</span>
-                                </span>
-                            </a>
-                            <div class="avaliacao-meta">
-                                <a href="https://www.google.com/maps/contrib/111038879217316641499/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="nome-link">
-                                    Matheus <span class="google-icon">↗</span>
-                                </a>
-                                <span>Há algum tempo</span>
-                            </div>
-                        </div>
-                        <div class="avaliacao-estrelas-linha">
-                            <span class="estrelas">★★★★★</span>
-                            <span class="selo-recente">NOVO</span>
-                        </div>
-                        <p class="avaliacao-texto">
-                            Recomendo muito a Ana! 😊
-                            Ela é uma professora de inglês muito boa, super didática e atenciosa. 
-                            O que eu mais gosto é que ela adapta as aulas de acordo com a necessidade de cada aluno, então fica bem mais fácil de aprender. 
-                            Dá pra ver que ela realmente se preocupa com o aprendizado e está sempre focada em ajudar a gente a evoluir. Vale muito a pena!
-                        </p>
-                    </article>
+            </article>
+            <article class="msg-aluno">
+                <img src="imagens/webp/Matheus.webp" alt="" width="40" height="40" class="msg-avatar" decoding="async"
+                     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'msg-avatar msg-avatar-letra',textContent:'M'}))">
+                <div class="msg-balao">
+                    <a href="https://www.google.com/maps/contrib/111038879217316641499/reviews?hl=pt-BR" target="_blank" rel="noopener noreferrer" class="msg-nome">Matheus</a>
+                    <span class="msg-estrelas" aria-label="5 estrelas">★★★★★</span>
+                    <p>Recomendo muito a Ana! 😊 Ela é uma professora de inglês muito boa, super didática e atenciosa. O que eu mais gosto é que ela adapta as aulas de acordo com a necessidade de cada aluno, então fica bem mais fácil de aprender. Dá pra ver que ela realmente se preocupa com o aprendizado e está sempre focada em ajudar a gente a evoluir. Vale muito a pena!</p>
                 </div>
-            </div>
-            <div class="carousel-controls">
-                <button class="carousel-btn carousel-btn--prev" id="avaliacoesPrev" aria-label="Avaliação anterior">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                </button>
-                <button class="carousel-btn carousel-btn--next" id="avaliacoesNext" aria-label="Próxima avaliação">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                </button>
-            </div>
+            </article>
         </div>
-        <div class="carousel-dots" id="avaliacoesDots"></div>
+    </div>
+</section>
+
+<section class="faq" id="faq">
+    <div class="container faq-container">
+        <h2><i class="bi bi-question-circle" aria-hidden="true"></i> Perguntas frequentes</h2>
+
+        <details class="faq-item">
+            <summary>As aulas são online?</summary>
+            <p>Sim! Nosso atendimento é 100% remoto. Você estuda de onde estiver, só precisa de internet, um computador ou celular e fone de ouvido.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Para qual nível são as aulas?</summary>
+            <p>Para todos: do iniciante ao avançado. Antes de começar, avaliamos seu nível e seus objetivos para montar as aulas sob medida.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Posso escolher os horários?</summary>
+            <p>Pode. Temos flexibilidade de horários para encaixar as aulas na sua rotina.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Quais são as formas de estudar?</summary>
+            <p>Você pode fazer aulas particulares, em dupla ou em pequenos grupos.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Recebo certificado?</summary>
+            <p>Sim, no curso Básico ao Avançado você recebe certificado de conclusão.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Como faço para começar?</summary>
+            <p>É só chamar a gente no WhatsApp para agendar uma aula experimental. Vamos entender seus objetivos e indicar o melhor caminho.</p>
+        </details>
     </div>
 </section>
 
 <section class="cta" id="contato">
     <div class="container">
-        <h2>Comece hoje mesmo</h2>
+        <span class="secao-tag">Comece hoje mesmo</span>
+        <h2>Let's talk!</h2>
         <p>Agende uma reunião avaliativa e descubra, na prática, como podemos te ajudar a alcançar seus objetivos!</p>
-        <a href="https://wa.me/5519993802901?text=Ol%C3%A1!%20Queria%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20ingl%C3%AAs%20da%20Flamby%20English%20Academy." target="_blank" rel="noopener noreferrer" class="btn">Falar no WhatsApp</a>
+        <a href="https://wa.me/5519993802901?text=Ol%C3%A1!%20Queria%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20ingl%C3%AAs%20da%20Flamby%20English%20Academy." target="_blank" rel="noopener noreferrer" class="btn"><i class="bi bi-whatsapp" aria-hidden="true"></i> Falar no WhatsApp</a>
     </div>
 </section>
 

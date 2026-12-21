@@ -100,7 +100,12 @@ function criarMiniCards(itens) {
         const icon =
             document.createElement("span");
 
-        icon.textContent = itens[i];
+        const iconeBi =
+            document.createElement("i");
+
+        iconeBi.className = "bi " + itens[i];
+        iconeBi.setAttribute("aria-hidden", "true");
+        icon.appendChild(iconeBi);
 
         const texto =
             document.createElement("p");
@@ -116,6 +121,60 @@ function criarMiniCards(itens) {
 
     }
 
+}
+
+
+// ============================================================
+// IMAGEM DAS AULAS (pré-carrega antes de trocar, sem tela em branco)
+// ============================================================
+
+const cacheImagens = {};
+
+function carregarImagem(src) {
+    if (!cacheImagens[src]) {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+        cacheImagens[src] = (img.decode ? img.decode() : Promise.resolve())
+            .catch(() => {})
+            .then(() => img);
+    }
+    return cacheImagens[src];
+}
+
+let trocaAtual = 0;
+
+function trocarImagemAulas(src, alt) {
+    const absoluto = new URL(src, document.baseURI).href;
+    if (aulasImagem.src === absoluto) return;
+
+    const minhaTroca = ++trocaAtual;
+    aulasImagem.style.opacity = "0";
+    aulasImagem.style.transform = "scale(1.03)";
+
+    Promise.all([
+        carregarImagem(src),
+        new Promise((r) => setTimeout(r, 180))
+    ]).then(() => {
+        // se o usuário clicou em outra aba nesse meio tempo, ignora
+        if (minhaTroca !== trocaAtual) return;
+        aulasImagem.src = src;
+        aulasImagem.alt = alt;
+        aulasImagem.style.opacity = "1";
+        aulasImagem.style.transform = "scale(1)";
+    });
+}
+
+// pré-carrega as imagens das outras aulas quando a seção se aproxima
+if ("IntersectionObserver" in window) {
+    const obsAulas = new IntersectionObserver((entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        menuItems.forEach((btn) => carregarImagem(btn.dataset.image));
+        obsAulas.disconnect();
+    }, { rootMargin: "400px" });
+    obsAulas.observe(aulasFeature);
+} else {
+    menuItems.forEach((btn) => carregarImagem(btn.dataset.image));
 }
 
 
@@ -162,25 +221,7 @@ function atualizarConteudo(item) {
     // IMAGEM
     // ========================================================
 
-    aulasImagem.style.opacity = "0";
-
-    aulasImagem.style.transform =
-        "scale(1.03)";
-
-    setTimeout(() => {
-
-        aulasImagem.src =
-            item.dataset.image;
-
-        aulasImagem.alt =
-            item.dataset.alt;
-
-        aulasImagem.style.opacity = "1";
-
-        aulasImagem.style.transform =
-            "scale(1)";
-
-    }, 180);
+    trocarImagemAulas(item.dataset.image, item.dataset.alt);
 
     // ========================================================
     // MINI CARDS
@@ -210,25 +251,6 @@ menuItems.forEach((item) => {
 
 
 // ============================================================
-// ITEM INICIAL
-// ============================================================
-
-window.addEventListener("DOMContentLoaded", () => {
-
-    const ativoInicial = document.querySelector(
-        ".aulas .menu-item.active"
-    );
-
-    if (ativoInicial) {
-
-        atualizarConteudo(ativoInicial);
-
-    }
-
-});
-
-
-// ============================================================
 // CARROSSEL DE PROFESSORAS
 // ============================================================
 
@@ -237,330 +259,44 @@ window.addEventListener("DOMContentLoaded", () => {
     const images = document.querySelectorAll(".professoras-carousel .carousel-image");
     if (images.length < 2) return;
 
+    const FADE = 800;
     let current = 0;
-
-    setInterval(() => {
-
-        images[current].classList.remove("active");
-        current = (current + 1) % images.length;
-        images[current].classList.add("active");
-
-    }, 4000);
-
-})();
-
-// ============================================================
-// CARROSSEL DE AVALIAÇÕES
-// ============================================================
-
-(function() {
-
-    const track = document.getElementById("avaliacoesTrack");
-    const container = track?.parentElement;
-    const dotsWrap = document.getElementById("avaliacoesDots");
-    const prevBtn = document.getElementById("avaliacoesPrev");
-    const nextBtn = document.getElementById("avaliacoesNext");
-
-    if (!track || !container) return;
-
-    const realSlides = Array.from(
-        track.querySelectorAll(".carousel-slide")
-    );
-    const realCount = realSlides.length;
-    if (realCount < 2) return;
-
-    const PAD = 11;
-    const INTERVAL = 7000;
-    const DURATION = 850;
-    const CIRCUMFERENCE = 2 * Math.PI * 17;
-
-    let cardsPerView = 3;
-    let currentPage = 0;
-    let totalPages = 0;
     let timer = null;
-    let isAnimating = false;
-    let isPaused = false;
-    let resizeTimeout = null;
-    let progressRAF = null;
 
-    function getCPV() {
-        var w = window.innerWidth;
-        if (w < 480) return 1;
-        if (w < 900) return 2;
-        return 3;
-    }
+    function proxima() {
+        const anterior = images[current];
+        current = (current + 1) % images.length;
+        const nova = images[current];
 
-    function pageWidth() {
-        return container.clientWidth;
-    }
+        // só troca quando a próxima foto já estiver decodificada
+        const pronta = nova.decode ? nova.decode().catch(() => {}) : Promise.resolve();
 
-    function build() {
-        cardsPerView = getCPV();
-        totalPages = Math.ceil(realCount / cardsPerView);
-        currentPage = 0;
-        isAnimating = false;
+        pronta.then(() => {
+            nova.classList.add("active", "topo");
+            nova.removeAttribute("aria-hidden");
+            anterior.setAttribute("aria-hidden", "true");
 
-        var items = [];
-
-        for (var i = realCount - cardsPerView; i < realCount; i++) {
-            var c = realSlides[i].cloneNode(true);
-            c.classList.add("carousel-clone");
-            items.push(c);
-        }
-
-        for (var i = 0; i < realCount; i++) {
-            items.push(realSlides[i]);
-        }
-
-        var appendCount = totalPages * cardsPerView - realCount + cardsPerView;
-        for (var i = 0; i < appendCount; i++) {
-            var c = realSlides[i % realCount].cloneNode(true);
-            c.classList.add("carousel-clone");
-            items.push(c);
-        }
-
-        track.innerHTML = "";
-        for (var i = 0; i < items.length; i++) {
-            track.appendChild(items[i]);
-        }
-
-        resizeSlides();
-        go(0, false);
-        buildDots();
-    }
-
-    function resizeSlides() {
-        var pw = pageWidth();
-        var sw = pw / cardsPerView;
-        var all = track.querySelectorAll(
-            ".carousel-slide, .carousel-clone"
-        );
-        for (var i = 0; i < all.length; i++) {
-            all[i].style.flex = "0 0 " + sw + "px";
-            all[i].style.width = sw + "px";
-        }
-    }
-
-    function pageOffset(page) {
-        var pw = pageWidth();
-        return (page + 1) * pw;
-    }
-
-    function go(page, animate) {
-        if (isAnimating) return;
-        var offset = pageOffset(page);
-
-        if (animate) {
-            track.style.transition =
-                "transform " + DURATION + "ms cubic-bezier(0.65, 0, 0.15, 1)";
-            isAnimating = true;
-            setTimeout(function () {
-                isAnimating = false;
-            }, DURATION + 50);
-        } else {
-            track.style.transition = "none";
-        }
-
-        track.style.transform = "translateX(-" + offset + "px)";
-        currentPage = page;
-        updateDots();
-        startProgress();
-    }
-
-    function next() {
-        var nextPage = currentPage + 1;
-        if (nextPage >= totalPages) {
-            if (isAnimating) return;
-            var pw2 = pageWidth();
-            var dest = (totalPages + 1) * pw2;
-            track.style.transition =
-                "transform " + DURATION + "ms cubic-bezier(0.65, 0, 0.15, 1)";
-            isAnimating = true;
-            track.style.transform = "translateX(-" + dest + "px)";
-            setTimeout(function () {
-                track.style.transition = "none";
-                var snap = pageWidth();
-                track.style.transform = "translateX(-" + snap + "px)";
-                currentPage = 0;
-                isAnimating = false;
-                updateDots();
-                startProgress();
-            }, DURATION + 50);
-        } else {
-            go(nextPage, true);
-        }
-    }
-
-    function prev() {
-        if (currentPage > 0 && !isAnimating) {
-            go(currentPage - 1, true);
-            resetTimer();
-        }
-    }
-
-    function goToDot(index) {
-        if (index === currentPage || isAnimating) return;
-        go(index, true);
-        resetTimer();
-    }
-
-    function stepNext() {
-        next();
-        resetTimer();
-    }
-
-    function stepPrev() {
-        prev();
-    }
-
-    function buildDots() {
-        dotsWrap.innerHTML = "";
-        for (var i = 0; i < totalPages; i++) {
-
-            (function (idx) {
-
-                var dot = document.createElement("button");
-                dot.className = "carousel-dot";
-                dot.setAttribute("aria-label",
-                    "Ir para página " + (idx + 1));
-
-                var svg = document.createElementNS(
-                    "http://www.w3.org/2000/svg", "svg"
-                );
-                svg.setAttribute("viewBox", "0 0 40 40");
-                svg.setAttribute("width", "40");
-                svg.setAttribute("height", "40");
-
-                var bg = document.createElementNS(
-                    "http://www.w3.org/2000/svg", "circle"
-                );
-                bg.setAttribute("cx", "20");
-                bg.setAttribute("cy", "20");
-                bg.setAttribute("r", "17");
-                bg.classList.add("dot-ring-bg");
-
-                var prog = document.createElementNS(
-                    "http://www.w3.org/2000/svg", "circle"
-                );
-                prog.setAttribute("cx", "20");
-                prog.setAttribute("cy", "20");
-                prog.setAttribute("r", "17");
-                prog.classList.add("dot-ring-progress");
-                prog.style.strokeDasharray = CIRCUMFERENCE;
-                prog.style.strokeDashoffset = CIRCUMFERENCE;
-
-                svg.appendChild(bg);
-                svg.appendChild(prog);
-                dot.appendChild(svg);
-
-                var inner = document.createElement("span");
-                inner.className = "dot-inner";
-                dot.appendChild(inner);
-
-                dot.addEventListener("click", function () {
-                    goToDot(idx);
-                });
-
-                dotsWrap.appendChild(dot);
-
-            })(i);
-
-        }
-        updateDots();
-    }
-
-    function updateDots() {
-        var dots = dotsWrap.querySelectorAll(".carousel-dot");
-        for (var i = 0; i < dots.length; i++) {
-            dots[i].classList.toggle("active", i === currentPage);
-            if (i !== currentPage) {
-                var r = dots[i].querySelector(".dot-ring-progress");
-                if (r) r.style.strokeDashoffset = CIRCUMFERENCE;
-            }
-        }
-    }
-
-    function startProgress() {
-        if (progressRAF) {
-            cancelAnimationFrame(progressRAF);
-            progressRAF = null;
-        }
-
-        var activeDot = dotsWrap.querySelector(
-            ".carousel-dot.active"
-        );
-        if (!activeDot) return;
-
-        var ring = activeDot.querySelector(".dot-ring-progress");
-        if (!ring) return;
-
-        ring.style.strokeDashoffset = CIRCUMFERENCE;
-
-        var start = performance.now();
-
-        function tick(now) {
-            var elapsed = now - start;
-            var p = Math.min(elapsed / INTERVAL, 1);
-            ring.style.strokeDashoffset =
-                CIRCUMFERENCE * (1 - p);
-            if (p < 1) {
-                progressRAF = requestAnimationFrame(tick);
-            }
-        }
-
-        progressRAF = requestAnimationFrame(tick);
-    }
-
-    function startTimer() {
-        stopTimer();
-        timer = setInterval(function () {
-            if (!isPaused) next();
-        }, INTERVAL);
-    }
-
-    function stopTimer() {
-        if (timer) {
-            clearInterval(timer);
-            timer = null;
-        }
-    }
-
-    function resetTimer() {
-        startTimer();
-    }
-
-    container.addEventListener("mouseenter", function () {
-        isPaused = true;
-    });
-
-    container.addEventListener("mouseleave", function () {
-        isPaused = false;
-    });
-
-    if (prevBtn) {
-        prevBtn.addEventListener("click", function () {
-            stepPrev();
+            setTimeout(() => {
+                anterior.classList.remove("active");
+                nova.classList.remove("topo");
+            }, FADE);
         });
     }
 
-    if (nextBtn) {
-        nextBtn.addEventListener("click", function () {
-            stepNext();
-        });
+    function iniciar() {
+        if (!timer) timer = setInterval(proxima, 4000);
     }
 
-    build();
-    startTimer();
-    startProgress();
+    function parar() {
+        clearInterval(timer);
+        timer = null;
+    }
 
-    window.addEventListener("resize", function () {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(function () {
-            stopTimer();
-            build();
-            startTimer();
-            startProgress();
-        }, 200);
+    // não troca com a aba em segundo plano (evita fotos "atropeladas" ao voltar)
+    document.addEventListener("visibilitychange", () => {
+        document.hidden ? parar() : iniciar();
     });
+
+    iniciar();
 
 })();
