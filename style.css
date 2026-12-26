@@ -2444,9 +2444,26 @@ header .header-content {
     justify-content: center;
     flex-wrap: nowrap;
     gap: clamp(0px, 6vw - 60px, 31px);
-    margin: 0 clamp(0px, 12vw - 120px, 60px);
-    /* espaço maior antes do Instagram (~3x o anterior em 1440px) */
-    margin-right: clamp(0px, 46.5vw - 484px, 186px);
+    margin: 0;
+}
+
+/* Espaços antes e depois do menu (o segundo é maior, antes do Instagram).
+   São itens flexíveis: encolhem quando falta largura, para o logo e o botão nunca saírem da tela. */
+@media (min-width: 1025px) {
+    header .header-content::before,
+    header .header-content::after {
+        content: "";
+        flex: 0 1 clamp(0px, 12vw - 120px, 60px);
+        order: 1;
+    }
+
+    header .header-content::after {
+        flex-basis: clamp(0px, 46.5vw - 484px, 186px);
+        order: 3;
+    }
+
+    header .nav-links { order: 2; }
+    header .header-actions { order: 4; flex-shrink: 0; }
 }
 
 .nav-links a {
@@ -2465,6 +2482,16 @@ header .header-content {
 .header-actions {
     margin-left: 0;
     gap: clamp(12px, 3vw - 20px, 22px);
+}
+
+/* Notebooks e tablets estreitos: topo um pouco mais compacto para caber em uma linha */
+@media (min-width: 1025px) and (max-width: 1140px) {
+    header .logo { height: 70px; }
+    header .nav-links a { font-size: 15px; }
+    header .btn-agenda { padding: 13px 14px; }
+    header .btn-agenda-icone { display: none; }
+    header .header-content::before { flex-basis: 16px; }
+    header .header-content::after { flex-basis: 24px; }
 }
 
 @media (max-width: 1024px) {
